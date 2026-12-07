@@ -1,0 +1,10 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,"Personal data (emails, phone numbers) typed by users is sent to the external OpenAI API without any filtering",High,High,High,"Detect and mask emails and phone numbers in privacy.py before the text is stored or sent to the model",Data Protection Officer
+R-02,"No human oversight: the assistant answers sensitive requests (loans, refunds, legal or financial decisions) on its own",Medium,High,High,"Detect sensitive requests in human_review.py and return PENDING_REVIEW instead of an AI decision",Customer Support Team Lead
+R-03,"No audit trail: nobody can see who asked what and when the AI answered",High,Medium,High,"Record key events with timestamps in audit_logger.py without storing secrets or raw personal data",Security Officer
+R-04,"Prompt injection: no system instruction and no input checks so users can make the model ignore its rules",High,Medium,High,"Add a fixed system prompt and log suspicious inputs; review prompts regularly",AI Application Developer
+R-05,"Unauthorized data access: prompts are kept in one shared list and anyone can read update or delete any prompt by its number; no authentication",High,High,High,"Add authentication and per-user storage before production; hide the list of available indices in error messages",AI Application Developer
+R-06,"Incorrect or misleading AI responses are shown to customers as facts",Medium,Medium,Medium,"Show a notice that the answer is AI-generated and may be wrong; offer escalation to a human agent",Customer Support Team Lead
+R-07,"Raw OpenAI error text is returned to users and may reveal technical details",Medium,Low,Low,"Return a generic error message to users and keep details only in protected logs",AI Application Developer
+R-08,"Server runs on host 0.0.0.0 so it is reachable from the whole network",Medium,Medium,Medium,"Bind to localhost or put the app behind a reverse proxy with access control",IT Operations
+R-09,"Prompts containing personal data are kept in memory in plain text",Medium,Medium,Medium,"Store only masked text and limit how long prompts are kept",Data Protection Officer
